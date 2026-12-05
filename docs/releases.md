@@ -98,12 +98,16 @@ security configuration apply to it:
   cannot be force-pushed or deleted. No second reviewer is required.
 - Changes under `.github/` need the owner's code-owner approval (`CODEOWNERS`).
 - Required checks are **Velvet Scroll validation** and **Conventional PR
-  title**, produced by GitHub Actions, on `main` and on `N.N.x` maintenance
-  branches.
-- `v*` release tags cannot be changed or deleted.
+  title**, produced by GitHub Actions. `N.N.x` maintenance branches get the
+  required checks only, without the pull-request or integrity rules of `main`.
+- Organization admins can bypass the pull-request rule only by merging a pull
+  request.
+- Release tags (`v` followed by a digit) cannot be moved, force-pushed or
+  deleted.
 - Squash merging uses the PR title/body; merged feature branches are deleted.
-- Actions have a read-only default token, cannot approve PRs, and allow GitHub
-  actions plus the Rust toolchain action. Only the publisher gets contents write.
+- Actions have a read-only default token and cannot approve PRs. Workflows may
+  only use the organization's allowlisted actions, pinned to a full commit SHA;
+  Rust is installed with `rustup`. Only the publisher gets contents write.
 - Secret scanning, push protection, vulnerability alerts, Dependabot
   security fixes and CodeQL code scanning (GitHub's default setup, extended
   query suite) come from the organization's security configuration.
