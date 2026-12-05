@@ -91,26 +91,26 @@ conflicting version fails rather than replacing an existing release.
 
 ## Repository protections
 
-The one-time repository setup follows `atrinik/classic`, adapted to this app:
+The repository lives in the `seraphinastudios` organization, whose rulesets and
+security configuration apply to it:
 
-- Main and `N.N.x` maintenance branches require pull requests, resolved threads,
-  linear history and up-to-date passing checks. No second reviewer is required.
-- A new maintenance branch can be created from an existing tag without requiring
-  PR-only checks on that old commit. Subsequent updates require the checks.
-- Required checks are **Velvet Scroll validation**, **CodeQL validation**, and
-  **Conventional PR title**, produced by GitHub Actions.
-- Force pushes and deletion are blocked for those branches and `v*` release tags.
-- Repository admins have the reference setup's PR-only bypass for review/check
-  and linear-history rules; branch/tag integrity has no bypass.
+- `main` requires pull requests, resolved threads and linear history, and
+  cannot be force-pushed or deleted. No second reviewer is required.
+- Changes under `.github/` need the owner's code-owner approval (`CODEOWNERS`).
+- Required checks are **Velvet Scroll validation** and **Conventional PR
+  title**, produced by GitHub Actions. `N.N.x` maintenance branches get the
+  required checks only, without the pull-request or integrity rules of `main`.
+- Organization admins can bypass the pull-request rule only by merging a pull
+  request.
+- Release tags (`v` followed by a digit) cannot be moved, force-pushed or
+  deleted.
 - Squash merging uses the PR title/body; merged feature branches are deleted.
-- Actions have a read-only default token, cannot approve PRs, and allow GitHub
-  actions plus the Rust toolchain action. Only the publisher gets contents write.
-- Secret scanning, push protection, vulnerability alerts and
-  Dependabot security fixes are enabled.
+- Actions have a read-only default token and cannot approve PRs. Workflows may
+  only use the organization's allowlisted actions, pinned to a full commit SHA;
+  Rust is installed with `rustup`. Only the publisher gets contents write.
+- Secret scanning, push protection, vulnerability alerts, Dependabot
+  security fixes and CodeQL code scanning (GitHub's default setup, extended
+  query suite) come from the organization's security configuration.
 
-GitHub left secret validity checks disabled after the API update. To match that
-remaining reference option, enable validity checks in Settings → Security →
-Secret Protection if the option is available for this personal repository.
-
-These are repository settings, not a workflow that repeatedly resets maintainer
-choices. Review changes to workflow files and release guards carefully.
+These are organization and repository settings, not a workflow that repeatedly
+resets maintainer choices. Review changes to workflow files and release guards carefully.

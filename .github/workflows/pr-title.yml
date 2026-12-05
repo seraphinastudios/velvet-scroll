@@ -14,11 +14,11 @@ jobs:
     steps:
       # Read the title as data; never execute or check out pull request content.
       - name: Validate Conventional Commit format
-        uses: actions/github-script@v8
-        with:
-          script: |
-            const title = context.payload.pull_request.title;
-            const conventional = /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^()\r\n]+\))?!?: \S.*$/;
-            if (/[\r\n]/.test(title) || !conventional.test(title)) {
-              core.setFailed('Use a Conventional Commit title, such as "fix(input): handle reconnects" or "chore(release): major 2".');
-            }
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^()]+\))?!?: [^[:space:]].*$'
+          if [[ "${PR_TITLE}" == *$'\n'* || "${PR_TITLE}" == *$'\r'* || ! ${PR_TITLE} =~ ${pattern} ]]; then
+            echo 'Use a Conventional Commit title, such as "fix(input): handle reconnects" or "chore(release): major 2".' >&2
+            exit 1
+          fi
