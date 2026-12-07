@@ -111,6 +111,8 @@ security configuration apply to it:
 - Secret scanning, push protection, vulnerability alerts, Dependabot
   security fixes and CodeQL code scanning (GitHub's default setup, extended
   query suite) come from the organization's security configuration.
+- Dependabot version updates (`.github/dependabot.yml`) arrive as one grouped
+  Cargo, npm and GitHub Actions pull request on the 1st of each month.
 
 These are organization and repository settings, not a workflow that repeatedly
 resets maintainer choices. Review changes to workflow files and release guards carefully.
