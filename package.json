@@ -10,6 +10,6 @@
     "site:build": "node scripts/build-site.mjs"
   },
   "devDependencies": {
-    "semantic-release": "25.0.9"
+    "@semantic-release/core": "1.0.0"
   }
 }

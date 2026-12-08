@@ -9,7 +9,8 @@ each historical commit. Failed builds do not publish releases.
 
 ## Version policy
 
-The pinned semantic-release dependency computes versions with our custom policy:
+The pinned semantic-release engine (`@semantic-release/core`) computes versions
+with our custom policy:
 
 - The first automated release is `1.0.0`.
 - Each subsequent ordinary merge to `main` advances the minor: `1.1.0`, `1.2.0`,

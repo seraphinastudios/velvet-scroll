@@ -4,7 +4,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import semanticRelease from 'semantic-release';
+import semanticRelease from './semantic.mjs';
 import { generateNotes } from './notes.mjs';
 
 const releaseDirectory = dirname(fileURLToPath(import.meta.url));
