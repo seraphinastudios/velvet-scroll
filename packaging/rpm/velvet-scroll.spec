@@ -6,7 +6,7 @@ Summary:        Linux mouse wheel acceleration
 License:        MIT
 URL:            https://github.com/zoeyrose/velvet-scroll
 Requires:       python3 >= 3.10
-Requires:       python3-qt6
+Requires:       python3-pyqt6
 Requires:       qt6-qtsvg
 
 # The release binary is already stripped by Cargo. Disabling the debug
